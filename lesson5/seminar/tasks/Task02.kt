@@ -12,4 +12,9 @@ package seminar5
  * Пример: team = {10, 20, 30}, checkedIn = {20, 30, 40}.
  * В team останется {20, 30}, ответ — {10}.
  */
-fun keepPresent(team: MutableSet<Int>, checkedIn: Set<Int>): Set<Int> = TODO()
+fun keepPresent(team: MutableSet<Int>, checkedIn: Set<Int>): Set<Int> {
+    val left : MutableSet<Int> = team.toMutableSet()
+    team.retainAll(checkedIn)
+    left.removeAll(team)
+    return left
+}
